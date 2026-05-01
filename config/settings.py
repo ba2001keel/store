@@ -33,7 +33,7 @@ if env_file.exists():
 # SECRET_KEY = 'django-insecure-ih@&efi)kp#kn)ac*vkk=uzvq1%v6xkuk+hvzh4j4^0hz6q^53'
 SECRET_KEY = env('SECRET_KEY')
 DEBUG = env.bool('DEBUG', default=False)
-ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['localhost'])
+ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['localhost', '127.0.0.1', '10.0.2.2'])
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # DEBUG = True
@@ -113,9 +113,11 @@ SIMPLE_JWT = {
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:3000',
     'http://127.0.0.1:3000',
+    'http://10.0.2.2:3000',
     'http://localhost:8000',
+    'http://127.0.0.1:8000',
+    'http://10.0.2.2:8000',
 ]
-# CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_CREDENTIALS = True
 
 # Database
