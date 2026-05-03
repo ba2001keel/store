@@ -14,7 +14,7 @@ from pathlib import Path
 
 import sys
 import os
-import environ
+import environ # type: ignore
 from datetime import timedelta
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -33,7 +33,7 @@ if env_file.exists():
 # SECRET_KEY = 'django-insecure-ih@&efi)kp#kn)ac*vkk=uzvq1%v6xkuk+hvzh4j4^0hz6q^53'
 SECRET_KEY = env('SECRET_KEY')
 DEBUG = env.bool('DEBUG', default=False)
-ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['localhost', '127.0.0.1', '10.0.2.2'])
+ALLOWED_HOSTS = ['*']  # للسيرفر التجريبي، السماح بأي مضيف
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # DEBUG = True
@@ -110,15 +110,13 @@ SIMPLE_JWT = {
 }
 
 # CORS (تثبيت المكتبة أولاً: pip install django-cors-headers)
-CORS_ALLOWED_ORIGINS = [
-    'http://localhost:3000',
-    'http://127.0.0.1:3000',
-    'http://10.0.2.2:3000',
-    'http://localhost:8000',
-    'http://127.0.0.1:8000',
-    'http://10.0.2.2:8000',
-]
+CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r'^https?://localhost(:[0-9]+)?$',
+    r'^https?://127\.0\.0\.1(:[0-9]+)?$',
+    r'^https?://10\.0\.2\.2(:[0-9]+)?$',
+]
 
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
@@ -171,5 +169,3 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-
-CORS_ALLOWED_ORIGINS = ['http://localhost:3000', 'http://127.0.0.1:3000']

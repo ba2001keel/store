@@ -15,9 +15,11 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+from django.http import HttpResponse
 from django.urls import path, include
 
 urlpatterns = [
+    path('', lambda request: HttpResponse('Django Store API is running. aladrysybkylly@gmail.com')),
     path('admin/', admin.site.urls),
     path('api/v1/', include('api.urls')),
 ]
